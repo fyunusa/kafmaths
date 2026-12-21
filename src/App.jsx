@@ -1,5 +1,7 @@
 import { useState } from "react";
+import SiteHeader, { Brand } from "./components/SiteHeader.jsx";
 import { createWhatsAppUrl } from "./config/site.js";
+import PlaygroundPage from "./pages/PlaygroundPage.jsx";
 
 const paths = [
   {
@@ -22,7 +24,7 @@ const paths = [
     number: "03",
     title: "Get exam-ready",
     description: "Prepare with focused practice, past-question strategies and a plan that fits your exam.",
-    label: "WAEC · NECO · JAMB",
+    label: "School & entrance exams",
     icon: "✓",
     tone: "yellow",
   },
@@ -67,17 +69,6 @@ function Arrow({ className = "" }) {
   );
 }
 
-function Brand() {
-  return (
-    <a className="brand" href="#home" aria-label="KafMaths home">
-      <span className="brand-symbol" aria-hidden="true">
-        <span>K</span><i />
-      </span>
-      <span className="brand-word">kaf<span>maths</span></span>
-    </a>
-  );
-}
-
 function MathsArt() {
   return (
     <div className="hero-art" aria-label="A visual sketch of a quadratic graph and equation" role="img">
@@ -109,49 +100,6 @@ function MathsArt() {
       <div className="floating-note note-right"><span>∠</span><small>Ask every question.</small></div>
       <div className="art-sticker" aria-hidden="true">aha!</div>
     </div>
-  );
-}
-
-function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const links = [
-    ["Learning paths", "#paths"],
-    ["How it works", "#how"],
-    ["Meet the tutors", "#tutors"],
-    ["FAQs", "#faqs"],
-  ];
-
-  const closeMenu = () => setMenuOpen(false);
-
-  return (
-    <header className="header">
-      <div className="header-inner">
-        <Brand />
-        <button
-          className={`menu-toggle${menuOpen ? " is-open" : ""}`}
-          type="button"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          aria-controls="primary-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span /><span />
-        </button>
-        <nav id="primary-navigation" className={menuOpen ? "nav is-open" : "nav"} aria-label="Main navigation">
-          {links.map(([label, href]) => (
-            <a key={href} href={href} onClick={closeMenu}>{label}</a>
-          ))}
-        </nav>
-        <a
-          className="button button-dark header-cta"
-          href={createWhatsAppUrl("Hello KafMaths! I'd like help finding the right learning path.")}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Find your starting point <Arrow />
-        </a>
-      </div>
-    </header>
   );
 }
 
@@ -207,18 +155,23 @@ function TutorCard({ initials, name, role, subject, description, featured, photo
 }
 
 export default function App() {
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  return path === "/playground" ? <PlaygroundPage /> : <HomePage />;
+}
+
+function HomePage() {
   const [openFaq, setOpenFaq] = useState(0);
 
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <Header />
+      <SiteHeader />
       <main id="main">
         <section className="hero section-wrap" id="home">
           <div className="hero-copy">
             <h1>Maths that<br />finally <em>makes sense.</em></h1>
             <p className="hero-intro">
-              Clear explanations. Patient tutors. A learning plan that starts right where you are.
+              Personalised online maths and physics lessons for students across Europe and beyond.
             </p>
             <div className="hero-actions">
               <a className="button button-lime" href="#paths">Explore learning paths <Arrow /></a>
@@ -305,7 +258,7 @@ export default function App() {
               name="Azeez Faisol"
               role="Founder & CEO · Lead tutor"
               subject="Mathematics · Physics"
-              description="BSc and MSc in Mathematics from the University of Ibadan. Faisol leads KafMaths and teaches learners across levels."
+              description="BSc and MSc in Mathematics from the University of Ibadan. Faisol leads KafMaths and supports students at every level, wherever they study."
               featured
             />
             <TutorCard

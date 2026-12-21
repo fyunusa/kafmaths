@@ -1,6 +1,6 @@
 # KafMaths
 
-A responsive KafMaths tutoring website built with React, Vite and Tailwind CSS.
+A responsive KafMaths tutoring website built with React, Vite and Tailwind CSS. Includes a level-based maths and physics practice playground.
 
 ## Run locally
 

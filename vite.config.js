@@ -13,6 +13,8 @@ export default defineConfig({
       input: {
         main: resolve(projectRoot, "index.html"),
         playground: resolve(projectRoot, "playground/index.html"),
+        diagnostic: resolve(projectRoot, "diagnostic/index.html"),
+        booking: resolve(projectRoot, "book/index.html"),
       },
     },
   },

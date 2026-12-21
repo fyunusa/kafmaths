@@ -1,6 +1,8 @@
 import { useState } from "react";
 import SiteHeader, { Brand } from "./components/SiteHeader.jsx";
 import { createWhatsAppUrl } from "./config/site.js";
+import BookingPage from "./pages/BookingPage.jsx";
+import DiagnosticPage from "./pages/DiagnosticPage.jsx";
 import PlaygroundPage from "./pages/PlaygroundPage.jsx";
 
 const paths = [
@@ -156,7 +158,10 @@ function TutorCard({ initials, name, role, subject, description, featured, photo
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
-  return path === "/playground" ? <PlaygroundPage /> : <HomePage />;
+  if (path === "/playground") return <PlaygroundPage />;
+  if (path === "/diagnostic") return <DiagnosticPage />;
+  if (path === "/book") return <BookingPage />;
+  return <HomePage />;
 }
 
 function HomePage() {
@@ -181,6 +186,7 @@ function HomePage() {
               <div className="proof-mark" aria-hidden="true"><span>∑</span><span>π</span><span>√</span></div>
               <p><strong>For every stage.</strong><br />From first principles to your next big exam.</p>
             </div>
+            <a className="hero-diagnostic-link" href="/diagnostic/">Not sure where to start? Try our 5-question level check <span aria-hidden="true">→</span></a>
           </div>
           <MathsArt />
           <div className="hero-bottomline"><span>01 — UNDERSTAND</span><span>02 — PRACTISE</span><span>03 — GROW IN CONFIDENCE</span></div>
@@ -221,6 +227,7 @@ function HomePage() {
               >
                 Talk through your goals <Arrow />
               </a>
+              <a className="text-link home-diagnostic-link" href="/diagnostic/">Try the 5-question level check <Arrow /></a>
             </div>
             <div className="method-steps">
               <article className="method-step">

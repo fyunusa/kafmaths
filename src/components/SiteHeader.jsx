@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { createWhatsAppUrl } from "../config/site.js";
 
 function Arrow() {
   return (
@@ -20,15 +19,17 @@ export function Brand({ homeHref = "#home" }) {
   );
 }
 
-export default function SiteHeader({ isPlayground = false }) {
+export default function SiteHeader({ activePage = "home" }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const homePrefix = isPlayground ? "/" : "";
+  const homePrefix = activePage === "home" ? "" : "/";
   const links = [
-    ["Learning paths", `${homePrefix}#paths`],
-    ["How it works", `${homePrefix}#how`],
-    ["Meet the tutors", `${homePrefix}#tutors`],
-    ["FAQs", `${homePrefix}#faqs`],
-    ["Playground", "/playground/"],
+    ["Learning paths", `${homePrefix}#paths`, "home"],
+    ["How it works", `${homePrefix}#how`, "home"],
+    ["Meet the tutors", `${homePrefix}#tutors`, "home"],
+    ["FAQs", `${homePrefix}#faqs`, "home"],
+    ["Playground", "/playground/", "playground"],
+    ["Level check", "/diagnostic/", "diagnostic"],
+    ["Book a lesson", "/book/", "booking"],
   ];
 
   const closeMenu = () => setMenuOpen(false);
@@ -36,7 +37,7 @@ export default function SiteHeader({ isPlayground = false }) {
   return (
     <header className="header">
       <div className="header-inner">
-        <Brand homeHref={isPlayground ? "/" : "#home"} />
+        <Brand homeHref={activePage === "home" ? "#home" : "/"} />
         <button
           className={`menu-toggle${menuOpen ? " is-open" : ""}`}
           type="button"
@@ -48,11 +49,11 @@ export default function SiteHeader({ isPlayground = false }) {
           <span /><span />
         </button>
         <nav id="primary-navigation" className={menuOpen ? "nav is-open" : "nav"} aria-label="Main navigation">
-          {links.map(([label, href]) => (
+          {links.map(([label, href, page]) => (
             <a
               key={href}
               href={href}
-              aria-current={isPlayground && href === "/playground/" ? "page" : undefined}
+              aria-current={activePage === page && page !== "home" ? "page" : undefined}
               onClick={closeMenu}
             >
               {label}
@@ -61,11 +62,9 @@ export default function SiteHeader({ isPlayground = false }) {
         </nav>
         <a
           className="button button-dark header-cta"
-          href={createWhatsAppUrl("Hello KafMaths! I'd like help finding the right learning path.")}
-          target="_blank"
-          rel="noopener noreferrer"
+          href="/book/"
         >
-          Find your starting point <Arrow />
+          Plan a lesson <Arrow />
         </a>
       </div>
     </header>

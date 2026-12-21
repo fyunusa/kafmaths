@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Brand, default as SiteHeader } from "../components/SiteHeader.jsx";
 import { createWhatsAppUrl } from "../config/site.js";
 import { exerciseBank, exerciseLevels, exerciseSubjects } from "../data/exercises.js";
+import { curricula, curriculumExerciseBank } from "../data/curriculumExercises.js";
 
 function Arrow() {
   return (
@@ -11,9 +12,43 @@ function Arrow() {
   );
 }
 
+function getAvailableLevels(curriculumId, subjectId) {
+  return exerciseLevels.filter((level) => {
+    const questions = curriculumId === "core"
+      ? exerciseBank[level.id]?.[subjectId]
+      : curriculumExerciseBank[curriculumId]?.[level.id]?.[subjectId];
+    return Boolean(questions?.length);
+  });
+}
+
+function isSubjectAvailable(curriculumId, subjectId) {
+  return curriculumId === "other"
+    || exerciseLevels.some((level) => {
+      const questions = curriculumId === "core"
+        ? exerciseBank[level.id]?.[subjectId]
+        : curriculumExerciseBank[curriculumId]?.[level.id]?.[subjectId];
+      return Boolean(questions?.length);
+    });
+}
+
 export default function PlaygroundPage() {
-  const [levelId, setLevelId] = useState("basic");
-  const [subjectId, setSubjectId] = useState("mathematics");
+  const searchParams = new URLSearchParams(window.location.search);
+  const requestedCurriculum = searchParams.get("curriculum");
+  const initialCurriculum = curricula.some((item) => item.id === requestedCurriculum)
+    ? requestedCurriculum
+    : "core";
+  const requestedSubject = searchParams.get("subject");
+  const initialSubject = exerciseSubjects.some((item) => item.id === requestedSubject)
+    && isSubjectAvailable(initialCurriculum, requestedSubject)
+    ? requestedSubject
+    : "mathematics";
+  const initialLevels = getAvailableLevels(initialCurriculum, initialSubject);
+  const requestedLevel = searchParams.get("level");
+  const [curriculumId, setCurriculumId] = useState(initialCurriculum);
+  const [levelId, setLevelId] = useState(
+    initialLevels.some((item) => item.id === requestedLevel) ? requestedLevel : initialLevels[0]?.id || "basic",
+  );
+  const [subjectId, setSubjectId] = useState(initialSubject);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [answer, setAnswer] = useState("");
   const [feedback, setFeedback] = useState(null);
@@ -21,11 +56,15 @@ export default function PlaygroundPage() {
   const [showSolution, setShowSolution] = useState(false);
   const [score, setScore] = useState(0);
 
-  const questions = exerciseBank[levelId][subjectId];
+  const questions = curriculumId === "core"
+    ? exerciseBank[levelId]?.[subjectId] || []
+    : curriculumExerciseBank[curriculumId]?.[levelId]?.[subjectId] || [];
+  const availableLevels = getAvailableLevels(curriculumId, subjectId);
   const question = questions[questionIndex];
   const level = exerciseLevels.find((item) => item.id === levelId);
   const subject = exerciseSubjects.find((item) => item.id === subjectId);
-  const progress = ((questionIndex + 1) / questions.length) * 100;
+  const progress = questions.length ? ((questionIndex + 1) / questions.length) * 100 : 0;
+  const selectedCurriculum = curricula.find((item) => item.id === curriculumId);
 
   const resetQuestion = () => {
     setAnswer("");
@@ -41,7 +80,21 @@ export default function PlaygroundPage() {
   };
 
   const selectSubject = (id) => {
+    const nextLevels = getAvailableLevels(curriculumId, id);
     setSubjectId(id);
+    setLevelId(nextLevels[0]?.id || "basic");
+    setQuestionIndex(0);
+    resetQuestion();
+  };
+
+  const selectCurriculum = (id) => {
+    const nextSubject = isSubjectAvailable(id, subjectId)
+      ? subjectId
+      : exerciseSubjects.find((item) => isSubjectAvailable(id, item.id))?.id || "mathematics";
+    const nextLevels = getAvailableLevels(id, nextSubject);
+    setCurriculumId(id);
+    setSubjectId(nextSubject);
+    setLevelId(nextLevels[0]?.id || "basic");
     setQuestionIndex(0);
     resetQuestion();
   };
@@ -65,7 +118,7 @@ export default function PlaygroundPage() {
   return (
     <>
       <a className="skip-link" href="#playground-main">Skip to content</a>
-      <SiteHeader isPlayground />
+      <SiteHeader activePage="playground" />
       <main id="playground-main" className="playground-page">
         <section className="playground-hero section-wrap">
           <div className="playground-hero-copy">
@@ -87,11 +140,21 @@ export default function PlaygroundPage() {
           <aside className="practice-sidebar">
             <div className="selector-heading">
               <span className="eyebrow"><span className="eyebrow-line" /> YOUR STARTING POINT</span>
-              <h2>Choose a level</h2>
-              <p>Start where the work feels right for you.</p>
+              <h2>Choose your practice</h2>
+              <p>Pick a curriculum and level that fit your studies.</p>
             </div>
-            <div className="level-options" role="group" aria-label="Choose a student level">
-              {exerciseLevels.map((item, index) => (
+            <label className="curriculum-select">
+              <span>Curriculum</span>
+              <select value={curriculumId} onChange={(event) => selectCurriculum(event.target.value)}>
+                {curricula.map((item) => (
+                  <option value={item.id} key={item.id}>
+                    {item.id === "core" ? "General practice" : item.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {curriculumId !== "other" && <div className="level-options" role="group" aria-label="Choose a student level">
+              {availableLevels.map((item, index) => (
                 <button
                   className={`level-option${levelId === item.id ? " is-selected" : ""}`}
                   type="button"
@@ -104,7 +167,8 @@ export default function PlaygroundPage() {
                   <span className="level-arrow" aria-hidden="true">↗</span>
                 </button>
               ))}
-            </div>
+            </div>}
+            <a className="diagnostic-sidebar-link" href="/diagnostic/">Not sure of your level? Take a quick check <span aria-hidden="true">→</span></a>
             <div className="practice-score">
               <div><span className="score-dot" /><span>Questions solved</span></div>
               <strong>{score}</strong>
@@ -123,6 +187,7 @@ export default function PlaygroundPage() {
                       type="button"
                       key={item.id}
                       aria-pressed={subjectId === item.id}
+                      disabled={!isSubjectAvailable(curriculumId, item.id)}
                       onClick={() => selectSubject(item.id)}
                     >
                       {item.label}
@@ -131,14 +196,29 @@ export default function PlaygroundPage() {
                 </div>
               </div>
               <div className="challenge-progress">
-                <span>CHALLENGE {questionIndex + 1} / {questions.length}</span>
-                <div className="progress-track" role="progressbar" aria-label="Question progress" aria-valuemin="0" aria-valuemax={questions.length} aria-valuenow={questionIndex + 1}>
+                <span>{questions.length ? `CHALLENGE ${questionIndex + 1} / ${questions.length}` : "CURRICULUM ENQUIRY"}</span>
+                <div className="progress-track" role="progressbar" aria-label="Question progress" aria-valuemin="0" aria-valuemax={questions.length} aria-valuenow={questions.length ? questionIndex + 1 : 0}>
                   <span style={{ width: `${progress}%` }} />
                 </div>
               </div>
             </div>
 
+            {curriculumId === "other" ? (
+              <div className="curriculum-enquiry">
+                <span className="eyebrow"><span className="eyebrow-line" /> YOUR CURRICULUM</span>
+                <h2 id="exercise-heading">We can discuss your course.</h2>
+                <p>Tell us which curriculum or exam system you follow and what you are studying. A tutor can discuss suitable support with you.</p>
+                <a className="button button-dark" href={createWhatsAppUrl("Hello KafMaths! I'd like to ask about tutoring for a curriculum not listed in the practice playground.")} target="_blank" rel="noopener noreferrer">
+                  Ask KafMaths about my curriculum <Arrow />
+                </a>
+              </div>
+            ) : (
             <article className="question-card">
+              {curriculumId !== "core" && (
+                <p className="curriculum-disclaimer">
+                  Original sample practice for {selectedCurriculum.label}; not official exam questions or full syllabus coverage.
+                </p>
+              )}
               <div className="question-meta">
                 <span>{level.label.toUpperCase()} · {subject.label.toUpperCase()}</span>
                 <span className="topic-tag">{question.topic}</span>
@@ -224,6 +304,7 @@ export default function PlaygroundPage() {
                 )}
               </div>
             </article>
+            )}
           </section>
         </section>
 

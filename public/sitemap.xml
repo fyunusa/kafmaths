@@ -6,4 +6,10 @@
   <url>
     <loc>https://kafmaths.netlify.app/playground/</loc>
   </url>
+  <url>
+    <loc>https://kafmaths.netlify.app/diagnostic/</loc>
+  </url>
+  <url>
+    <loc>https://kafmaths.netlify.app/book/</loc>
+  </url>
 </urlset>

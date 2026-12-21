@@ -495,6 +495,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #e75d3e; outline-offs
 .diagnostic-card { max-width: 930px; margin-bottom: 12px; padding: 23px 27px 28px; border: 1px solid var(--line); border-radius: 7px; background: #fbfaf6; }
 .diagnostic-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding-bottom: 17px; border-bottom: 1px solid var(--line); }
 .diagnostic-subjects { display: flex; flex-wrap: wrap; gap: 7px; }
+.diagnostic-subject-note { display: block; margin-top: 7px; color: #64736d; font-size: 9px; }
 .challenge-progress { flex: 0 0 142px; }
 .diagnostic-question { max-width: 700px; margin: 0 auto; padding: 38px 8px 8px; }
 .diagnostic-question > h2, .diagnostic-result > h2 { margin: 17px 0 0; font-family: "DM Serif Display", Georgia, serif; font-size: clamp(25px, 3.2vw, 34px); font-weight: 400; letter-spacing: -.025em; line-height: 1.2; }
@@ -509,10 +510,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid #e75d3e; outline-offs
 .diagnostic-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 19px; margin-top: 22px; }
 .diagnostic-actions .button:disabled { opacity: .55; cursor: default; transform: none; box-shadow: none; }
 .diagnostic-result { max-width: 700px; margin: 0 auto; padding: 43px 8px 12px; }
-.diagnostic-result-score { margin-top: 21px; color: var(--forest); font-family: "DM Serif Display", Georgia, serif; font-size: 50px; line-height: 1; }
+.diagnostic-result-score { margin-top: 21px; color: var(--forest); font-family: "DM Serif Display", Georgia, serif; font-size: clamp(36px, 5vw, 50px); line-height: 1.1; }
 .diagnostic-result-score span { color: #77847c; font-family: "DM Sans", sans-serif; font-size: 11px; font-weight: 600; }
 .diagnostic-result > p { max-width: 570px; margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
 .diagnostic-result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; }
+.diagnostic-result-actions button { cursor: pointer; }
 .diagnostic-footnote { max-width: 930px; margin-bottom: 74px; color: #7a867f; font-size: 9px; }
 
 .booking-page { padding-bottom: 70px; }

@@ -1,74 +1,280 @@
+export const QUESTIONS_PER_LEVEL = 10;
+export const PASS_MARK = 8;
+
+// Each question has a numeric answer; its unit, when needed, is stated in the prompt.
+const mathematics = [
+  [
+    ["What is 4 + 3?", 7, "4 + 3 = 7."],
+    ["What is 9 − 5?", 4, "9 − 5 = 4."],
+    ["What is 6 + 8?", 14, "6 + 8 = 14."],
+    ["What is 15 − 7?", 8, "15 − 7 = 8."],
+    ["What is 10 + 12?", 22, "10 + 12 = 22."],
+    ["What is 20 − 9?", 11, "20 − 9 = 11."],
+    ["What is 5 + 5 + 5?", 15, "Three groups of 5 add up to 15."],
+    ["What is 30 − 12?", 18, "30 − 12 = 18."],
+    ["What is 17 + 6?", 23, "17 + 6 = 23."],
+    ["What is 40 − 15?", 25, "40 − 15 = 25."],
+  ],
+  [
+    ["What is 6 × 4?", 24, "6 groups of 4 make 24."],
+    ["What is 42 ÷ 7?", 6, "7 × 6 = 42."],
+    ["What is 8 × 7?", 56, "8 × 7 = 56."],
+    ["What is 63 ÷ 9?", 7, "9 × 7 = 63."],
+    ["What is 5 × 12?", 60, "5 × 12 = 60."],
+    ["What is 72 ÷ 8?", 9, "8 × 9 = 72."],
+    ["What is 3 × 15?", 45, "3 × 15 = 45."],
+    ["What is 100 ÷ 4?", 25, "4 × 25 = 100."],
+    ["What is 9 × 9?", 81, "9 × 9 = 81."],
+    ["What is 84 ÷ 6?", 14, "6 × 14 = 84."],
+  ],
+  [
+    ["What is one half of 28?", 14, "28 ÷ 2 = 14."],
+    ["What is one quarter of 36?", 9, "36 ÷ 4 = 9."],
+    ["What is 10% of 150?", 15, "10% means one tenth: 150 ÷ 10 = 15."],
+    ["What is three quarters of 20?", 15, "One quarter is 5, so three quarters is 15."],
+    ["What is 25% of 80?", 20, "25% is one quarter, and 80 ÷ 4 = 20."],
+    ["What is two thirds of 24?", 16, "One third is 8, so two thirds is 16."],
+    ["A price is 70 and the discount is 10. What is the new price?", 60, "70 − 10 = 60."],
+    ["Convert 3 metres to centimetres.", 300, "1 metre is 100 centimetres, so 3 metres is 300 centimetres."],
+    ["What is the mean of 4, 6 and 8?", 6, "(4 + 6 + 8) ÷ 3 = 6."],
+    ["A 12-slice pizza is shared equally by 3 people. How many slices does each person get?", 4, "12 ÷ 3 = 4."],
+  ],
+  [
+    ["Solve x + 7 = 19.", 12, "Subtract 7 from both sides: x = 12."],
+    ["Solve 3x = 27.", 9, "Divide both sides by 3: x = 9."],
+    ["A rectangle is 8 cm long and 5 cm wide. What is its area in cm²?", 40, "Area = 8 × 5 = 40 cm²."],
+    ["A square has side length 6 cm. What is its perimeter in cm?", 24, "Perimeter = 4 × 6 = 24 cm."],
+    ["What is 2³?", 8, "2³ = 2 × 2 × 2 = 8."],
+    ["What is the median of 3, 5, 9, 12 and 17?", 9, "The middle value in the ordered list is 9."],
+    ["A ratio is 2:3. If the first part is 10, what is the second part?", 15, "Multiply both parts by 5: 2:3 becomes 10:15."],
+    ["What is the sum of the interior angles of a triangle in degrees?", 180, "The interior angles of a triangle add to 180°."],
+    ["What is −4 + 11?", 7, "Adding 11 to −4 gives 7."],
+    ["A bag has 3 red and 2 blue balls. How many balls are there altogether?", 5, "3 + 2 = 5."],
+  ],
+  [
+    ["Solve 2x + 5 = 17.", 6, "Subtract 5, then divide by 2: x = 6."],
+    ["Solve 5x − 3 = 22.", 5, "Add 3, then divide by 5: x = 5."],
+    ["A right triangle has shorter sides 3 cm and 4 cm. Find the hypotenuse in cm.", 5, "By Pythagoras, c² = 3² + 4² = 25, so c = 5."],
+    ["What is the gradient of y = 4x + 2?", 4, "In y = mx + c, the gradient is m = 4."],
+    ["Expand 3(x + 4). What is the constant term?", 12, "3(x + 4) = 3x + 12."],
+    ["If f(x) = 2x + 1, find f(5).", 11, "f(5) = 2 × 5 + 1 = 11."],
+    ["A 50 item has a 20% discount. What is the sale price?", 40, "20% of 50 is 10, so the sale price is 40."],
+    ["Solve x² = 49 for the positive value of x.", 7, "The positive square root of 49 is 7."],
+    ["What is the area in cm² of a triangle with base 10 cm and height 6 cm?", 30, "Area = ½ × 10 × 6 = 30 cm²."],
+    ["A fair die has six sides. How many outcomes are even?", 3, "The even outcomes are 2, 4 and 6."],
+  ],
+  [
+    ["Find the larger root of x² − 5x + 6 = 0.", 3, "Factor as (x − 2)(x − 3) = 0; the larger root is 3."],
+    ["Solve 2x − 3 = x + 4.", 7, "Subtract x and add 3: x = 7."],
+    ["If y = 3x − 2, find y when x = 4.", 10, "y = 3 × 4 − 2 = 10."],
+    ["A right triangle has hypotenuse 10 cm and one shorter side 6 cm. Find the other side in cm.", 8, "The other side is √(10² − 6²) = √64 = 8 cm."],
+    ["Evaluate 2⁴ + 3².", 25, "2⁴ + 3² = 16 + 9 = 25."],
+    ["Find the midpoint x-coordinate of (2, 1) and (8, 5).", 5, "Average the x-coordinates: (2 + 8) ÷ 2 = 5."],
+    ["A sequence starts 4, 7, 10, 13. What is its sixth term?", 19, "The common difference is 3: the fifth and sixth terms are 16 and 19."],
+    ["Solve x/3 + 2 = 6.", 12, "x/3 = 4, so x = 12."],
+    ["A circle has radius 4 cm. What is its diameter in cm?", 8, "Diameter = 2 × radius = 8 cm."],
+    ["If sin θ = 3/5 in a right triangle and the hypotenuse is 10 cm, find the opposite side in cm.", 6, "Opposite = (3/5) × 10 = 6 cm."],
+  ],
+  [
+    ["Evaluate log₂(32).", 5, "2⁵ = 32, so log₂(32) = 5."],
+    ["Solve 2ˣ = 64.", 6, "2⁶ = 64, so x = 6."],
+    ["If f(x) = x² − 3, find f(4).", 13, "f(4) = 4² − 3 = 13."],
+    ["Find the larger root of x² − 7x + 12 = 0.", 4, "(x − 3)(x − 4) = 0, so the larger root is 4."],
+    ["An arithmetic sequence has first term 5 and common difference 4. Find its fifth term.", 21, "The fifth term is 5 + 4 × 4 = 21."],
+    ["Find the magnitude of the vector (3, 4).", 5, "Its magnitude is √(3² + 4²) = 5."],
+    ["If cos θ = 1/2 and θ is acute, find θ in degrees.", 60, "cos 60° = 1/2."],
+    ["Find the determinant of the matrix [[2, 1], [3, 4]].", 5, "The determinant is 2 × 4 − 1 × 3 = 5."],
+    ["If x + y = 10 and x − y = 2, find x.", 6, "Adding the equations gives 2x = 12, so x = 6."],
+    ["How many ways can 2 people be selected from a group of 5?", 10, "There are 5 × 4 ÷ 2 = 10 unordered pairs."],
+  ],
+  [
+    ["For f(x) = x², find f′(3).", 6, "f′(x) = 2x, so f′(3) = 6."],
+    ["For f(x) = x³, find f′(2).", 12, "f′(x) = 3x², so f′(2) = 12."],
+    ["Evaluate ∫₀² 2x dx.", 4, "An antiderivative is x²; 2² − 0² = 4."],
+    ["For f(x) = 3x² + 2x, find f′(1).", 8, "f′(x) = 6x + 2, so f′(1) = 8."],
+    ["Evaluate ∫₀³ 2 dx.", 6, "The integral of 2 over an interval of length 3 is 6."],
+    ["Find the gradient of y = x² + 1 at x = 4.", 8, "The derivative is 2x, which equals 8 at x = 4."],
+    ["Evaluate lim(x→2) (x² − 4)/(x − 2).", 4, "For x ≠ 2 the expression is x + 2, whose limit is 4."],
+    ["Find the stationary point's x-coordinate for y = x² − 6x.", 3, "Set y′ = 2x − 6 = 0, giving x = 3."],
+    ["Evaluate ∫₁³ x dx.", 4, "[x²/2] from 1 to 3 is (9 − 1)/2 = 4."],
+    ["If dy/dx = 4x and x = 2, find dy/dx.", 8, "Substitute x = 2: 4 × 2 = 8."],
+  ],
+  [
+    ["For f(x) = x⁴, find f″(1).", 12, "f′(x) = 4x³ and f″(x) = 12x², so f″(1) = 12."],
+    ["Evaluate ∫₀² 3x² dx.", 8, "An antiderivative is x³; 2³ − 0³ = 8."],
+    ["Find the slope of y = (x + 1)² at x = 2.", 6, "By the chain rule, y′ = 2(x + 1), so y′(2) = 6."],
+    ["Evaluate lim(x→0) sin(3x)/x, with x in radians.", 3, "Write sin(3x)/x = 3 sin(3x)/(3x); the limit is 3."],
+    ["Find the minimum value of y = x² − 4x + 7.", 3, "Complete the square: y = (x − 2)² + 3."],
+    ["Evaluate ∫₀¹ 6x dx.", 3, "[3x²] from 0 to 1 is 3."],
+    ["Find the dot product of (2, 3) and (4, 1).", 11, "2 × 4 + 3 × 1 = 11."],
+    ["If eˣ = e³, find x.", 3, "The exponential function is one-to-one, so x = 3."],
+    ["If P(A) = 0.4 and P(B) = 0.5 for independent events, what is P(A and B) as a percentage?", 20, "Multiply 0.4 × 0.5 = 0.2, or 20%."],
+    ["Evaluate ∫₀π sin(x) dx.", 2, "[−cos(x)] from 0 to π is 1 − (−1) = 2."],
+  ],
+  [
+    ["For f(x, y) = x²y + y³, find ∂f/∂x at (2, 1).", 4, "Holding y fixed, ∂f/∂x = 2xy; at (2, 1) this is 4."],
+    ["For f(x, y) = x² + y², find ∂f/∂y at (3, 4).", 8, "∂f/∂y = 2y, which equals 8 at y = 4."],
+    ["Find the determinant of [[3, 2], [1, 5]].", 13, "The determinant is 3 × 5 − 2 × 1 = 13."],
+    ["Find the real part of (3 + 2i)(1 − i).", 5, "Expanding gives 3 − 3i + 2i − 2i² = 5 − i."],
+    ["Evaluate ∫₀¹ x² dx, multiplied by 3.", 1, "The integral is [x³/3]₀¹ = 1/3; multiplying by 3 gives 1."],
+    ["A diagonal matrix has diagonal entries 2 and 5. What is the larger eigenvalue?", 5, "The eigenvalues of a diagonal matrix are its diagonal entries."],
+    ["For y = e²ˣ, find dy/dx at x = 0.", 2, "dy/dx = 2e²ˣ, which equals 2 at x = 0."],
+    ["If z = 3 + 4i, find |z|.", 5, "|z| = √(3² + 4²) = 5."],
+    ["Find the divergence of F(x, y) = (2x, 3y).", 5, "∂(2x)/∂x + ∂(3y)/∂y = 2 + 3 = 5."],
+    ["Solve dy/dx = 2y at a point where y = 3. What is dy/dx there?", 6, "Substitute y = 3 into dy/dx = 2y to get 6."],
+  ],
+];
+
+const physics = [
+  [
+    ["A toy travels 3 m, then another 4 m in the same direction. How many metres does it travel in total?", 7, "The total distance is 3 + 4 = 7 m."],
+    ["A lamp is on for 5 minutes, then another 3 minutes. How many minutes in total?", 8, "5 + 3 = 8 minutes."],
+    ["A 10 m rope is cut by 4 m. How many metres remain?", 6, "10 − 4 = 6 m."],
+    ["Convert 2 metres to centimetres.", 200, "1 metre = 100 cm, so 2 metres = 200 cm."],
+    ["Convert 3 minutes to seconds.", 180, "1 minute = 60 seconds, so 3 minutes = 180 seconds."],
+    ["A thermometer rises from 10 °C by 5 °C. What is the new reading in °C?", 15, "10 + 5 = 15 °C."],
+    ["Two identical 2 kg masses are placed together. What is their total mass in kg?", 4, "2 + 2 = 4 kg."],
+    ["A journey of 12 m is split equally into 3 parts. How long is each part in metres?", 4, "12 ÷ 3 = 4 m."],
+    ["A battery powers 4 identical bulbs. How many bulbs do 2 such batteries power, if each powers 4?", 8, "2 × 4 = 8 bulbs."],
+    ["A 20-second timer has 7 seconds left. How many seconds have elapsed?", 13, "20 − 7 = 13 seconds."],
+  ],
+  [
+    ["A cyclist travels 20 m in 4 s at constant speed. Find the speed in m/s.", 5, "Speed = distance ÷ time = 20 ÷ 4 = 5 m/s."],
+    ["A car travels at 3 m/s for 6 s. Find the distance in metres.", 18, "Distance = speed × time = 3 × 6 = 18 m."],
+    ["A runner covers 24 m at 4 m/s. Find the time in seconds.", 6, "Time = distance ÷ speed = 24 ÷ 4 = 6 s."],
+    ["Convert 5 kg to grams.", 5000, "1 kg = 1000 g, so 5 kg = 5000 g."],
+    ["A force of 9 N and a force of 4 N act in the same direction. Find the resultant in N.", 13, "Forces in the same direction add: 9 + 4 = 13 N."],
+    ["A force of 12 N right and 5 N left act on an object. Find the resultant magnitude in N.", 7, "Opposite forces subtract: 12 − 5 = 7 N to the right."],
+    ["A 6 m track is completed 4 times. What is the total distance in metres?", 24, "4 × 6 = 24 m."],
+    ["A 30 °C object cools by 8 °C. What is its temperature in °C?", 22, "30 − 8 = 22 °C."],
+    ["A 12 V battery is split equally across two identical series lamps. What is the voltage across each in V?", 6, "12 ÷ 2 = 6 V per identical lamp."],
+    ["A 15 m trip takes 3 s. Find average speed in m/s.", 5, "Average speed = 15 ÷ 3 = 5 m/s."],
+  ],
+  [
+    ["A car travels 90 m in 10 s. Find its average speed in m/s.", 9, "Average speed = 90 ÷ 10 = 9 m/s."],
+    ["An object has mass 2 kg. Use g = 10 N/kg. Find its weight in N.", 20, "Weight = mg = 2 × 10 = 20 N."],
+    ["A box has volume 4 m³ and mass 12 kg. Find its density in kg/m³.", 3, "Density = mass ÷ volume = 12 ÷ 4 = 3 kg/m³."],
+    ["A force of 20 N acts over 4 m². Find the pressure in Pa.", 5, "Pressure = force ÷ area = 20 ÷ 4 = 5 Pa."],
+    ["A 2 A current flows for 3 s. Find the charge in coulombs.", 6, "Charge = current × time = 2 × 3 = 6 C."],
+    ["A force of 5 N moves an object 4 m in the force direction. Find work done in joules.", 20, "Work = force × distance = 5 × 4 = 20 J."],
+    ["A machine transfers 30 J in 5 s. Find its power in watts.", 6, "Power = energy ÷ time = 30 ÷ 5 = 6 W."],
+    ["A wave has frequency 4 Hz and wavelength 3 m. Find its speed in m/s.", 12, "Wave speed = frequency × wavelength = 4 × 3 = 12 m/s."],
+    ["An object moves 100 m at a constant 20 m/s. Find the time in seconds.", 5, "Time = 100 ÷ 20 = 5 s."],
+    ["A 6 kg mass has volume 2 m³. Find density in kg/m³.", 3, "Density = 6 ÷ 2 = 3 kg/m³."],
+  ],
+  [
+    ["A 2 kg object accelerates at 3 m/s². Find the net force in N.", 6, "Newton's second law gives F = ma = 2 × 3 = 6 N."],
+    ["A 12 V supply is connected to a 4 Ω resistor. Find the current in A.", 3, "Ohm's law gives I = V/R = 12/4 = 3 A."],
+    ["A 2 kg object moves at 3 m/s. Find its momentum in kg·m/s.", 6, "Momentum = mv = 2 × 3 = 6 kg·m/s."],
+    ["A force of 4 N acts through 5 m in its direction. Find work in J.", 20, "Work = Fd = 4 × 5 = 20 J."],
+    ["A 3 kg mass is lifted 2 m. Use g = 10 m/s². Find its gain in potential energy in J.", 60, "ΔE = mgh = 3 × 10 × 2 = 60 J."],
+    ["A 6 V component carries 2 A. Find its power in W.", 12, "Electrical power = VI = 6 × 2 = 12 W."],
+    ["A 3 Ω resistor carries 2 A. Find its voltage in V.", 6, "V = IR = 2 × 3 = 6 V."],
+    ["A wave travels at 24 m/s with frequency 6 Hz. Find its wavelength in m.", 4, "Wavelength = speed ÷ frequency = 24 ÷ 6 = 4 m."],
+    ["An object's velocity changes from 2 m/s to 10 m/s in 4 s. Find acceleration in m/s².", 2, "Acceleration = (10 − 2) ÷ 4 = 2 m/s²."],
+    ["A 10 kg mass has a net force of 30 N. Find acceleration in m/s².", 3, "a = F/m = 30/10 = 3 m/s²."],
+  ],
+  [
+    ["A 2 kg object moves at 4 m/s. Find its kinetic energy in J.", 16, "KE = ½mv² = ½ × 2 × 4² = 16 J."],
+    ["An object starts from rest and accelerates at 2 m/s² for 3 s. Find its final speed in m/s.", 6, "v = u + at = 0 + 2 × 3 = 6 m/s."],
+    ["A 4 kg cart travels at 5 m/s. Find its momentum in kg·m/s.", 20, "p = mv = 4 × 5 = 20 kg·m/s."],
+    ["A 2 Ω and a 3 Ω resistor are in series. Find total resistance in Ω.", 5, "Series resistances add: 2 + 3 = 5 Ω."],
+    ["A 12 V supply drives 2 A. Find the resistance in Ω.", 6, "R = V/I = 12/2 = 6 Ω."],
+    ["A 2 kg object falls 5 m. Use g = 10 m/s². Find the potential energy lost in J.", 100, "mgh = 2 × 10 × 5 = 100 J."],
+    ["A wave travels 15 m in 3 s. Find speed in m/s.", 5, "Speed = 15/3 = 5 m/s."],
+    ["A 10 N force acts for 2 s. Find the impulse in N·s.", 20, "Impulse = force × time = 10 × 2 = 20 N·s."],
+    ["An appliance transfers 120 J in 6 s. Find its power in W.", 20, "P = E/t = 120/6 = 20 W."],
+    ["A force of 15 N acts on an area of 3 m². Find pressure in Pa.", 5, "Pressure = F/A = 15/3 = 5 Pa."],
+  ],
+  [
+    ["An object starts from rest with acceleration 2 m/s² for 4 s. Find its displacement in m.", 16, "s = ut + ½at² = 0 + ½ × 2 × 4² = 16 m."],
+    ["An object moves at 4 m/s and accelerates at 3 m/s² for 2 s. Find final speed in m/s.", 10, "v = u + at = 4 + 3 × 2 = 10 m/s."],
+    ["Two 6 Ω resistors are in parallel. Find their equivalent resistance in Ω.", 3, "1/R = 1/6 + 1/6 = 1/3, so R = 3 Ω."],
+    ["A 2 kg object has momentum 12 kg·m/s. Find its speed in m/s.", 6, "v = p/m = 12/2 = 6 m/s."],
+    ["A 3 kg mass moves at 2 m/s. Find kinetic energy in J.", 6, "KE = ½ × 3 × 2² = 6 J."],
+    ["A 4 kg object experiences an 8 N net force. Find its acceleration in m/s².", 2, "a = F/m = 8/4 = 2 m/s²."],
+    ["A 2 A current flows for 5 s. Find the charge in C.", 10, "Q = It = 2 × 5 = 10 C."],
+    ["A 12 V device draws 3 A. Find its power in W.", 36, "P = VI = 12 × 3 = 36 W."],
+    ["A 2 N force acts perpendicularly 3 m from a pivot. Find the moment in N·m.", 6, "Moment = force × perpendicular distance = 2 × 3 = 6 N·m."],
+    ["A wave has speed 30 m/s and wavelength 5 m. Find frequency in Hz.", 6, "f = v/λ = 30/5 = 6 Hz."],
+  ],
+  [
+    ["A 1 kg cart moving at 6 m/s sticks to a stationary 2 kg cart. Find their common speed in m/s.", 2, "Momentum conservation gives 1 × 6 = (1 + 2)v, so v = 2 m/s."],
+    ["A 2 kg object moves in a circle at 3 m/s with radius 3 m. Find centripetal force in N.", 6, "F = mv²/r = 2 × 9/3 = 6 N."],
+    ["A spring has constant 20 N/m and extends 0.2 m. Find the restoring force magnitude in N.", 4, "Hooke's law gives F = kx = 20 × 0.2 = 4 N."],
+    ["A 2 kg object falls from rest through 5 m. Ignore air resistance and use g = 10 m/s². Find its speed in m/s.", 10, "v² = 2gh = 2 × 10 × 5 = 100, so v = 10 m/s."],
+    ["A 4 Ω resistor is connected across 8 V. Find power in W.", 16, "P = V²/R = 8²/4 = 16 W."],
+    ["A 0.5 kg object moving at 8 m/s stops in 2 s. Find the average force magnitude in N.", 2, "Force magnitude = change in momentum ÷ time = (0.5 × 8)/2 = 2 N."],
+    ["A 10 N force is applied perpendicular to a 0.4 m lever. Find torque in N·m.", 4, "Torque = Fr = 10 × 0.4 = 4 N·m."],
+    ["A gas absorbs 10 J of heat and does 4 J of work on its surroundings. Find its internal energy increase in J.", 6, "Using ΔU = Q − W, the increase is 10 − 4 = 6 J."],
+    ["A 2 kg object moves at 6 m/s. Find kinetic energy in J.", 36, "KE = ½ × 2 × 6² = 36 J."],
+    ["A 10 Ω resistor and a 5 Ω resistor are in series across 30 V. Find the current in A.", 2, "Total resistance is 15 Ω, so I = 30/15 = 2 A."],
+  ],
+  [
+    ["A particle's position is x(t) = 3t² metres. Find its velocity in m/s at t = 2 s.", 12, "v = dx/dt = 6t, so v(2) = 12 m/s."],
+    ["A particle's velocity is v(t) = 4t m/s. Find its acceleration in m/s².", 4, "Acceleration is dv/dt = 4 m/s²."],
+    ["A 2 kg mass travels at 4 m/s in a circle of radius 2 m. Find centripetal force in N.", 16, "F = mv²/r = 2 × 16/2 = 16 N."],
+    ["A 4 kg object receives an impulse of 12 N·s from rest. Find its speed in m/s.", 3, "Impulse = change in momentum, so 12 = 4v and v = 3 m/s."],
+    ["A spring has k = 100 N/m and extension 0.2 m. Find its stored energy in J.", 2, "E = ½kx² = ½ × 100 × 0.2² = 2 J."],
+    ["A 2 F capacitor has 6 V across it. Find its charge in C.", 12, "Q = CV = 2 × 6 = 12 C."],
+    ["A 3 kg mass is lifted 4 m at constant speed. Use g = 10 m/s². Find the work done against gravity in J.", 120, "Work = mgh = 3 × 10 × 4 = 120 J."],
+    ["A 6 Ω resistor carries 2 A. Find its power in W.", 24, "P = I²R = 2² × 6 = 24 W."],
+    ["An object travels at a constant angular speed of 2 rad/s for 3 s. Find angular displacement in radians.", 6, "Angular displacement = ωt = 2 × 3 = 6 radians."],
+    ["A 5 N force acts for 4 s on a 2 kg mass initially at rest. Find final speed in m/s.", 10, "Impulse = Ft = 20 N·s = mv, so v = 10 m/s."],
+  ],
+  [
+    ["A particle's position is x(t) = 2t³ metres. Find its acceleration in m/s² at t = 1 s.", 12, "v = 6t² and a = 12t, so a(1) = 12 m/s²."],
+    ["A 2 kg mass moves at 3 m/s at radius 4 m, perpendicular to the radius. Find angular momentum in kg·m²/s.", 24, "L = mvr = 2 × 3 × 4 = 24 kg·m²/s."],
+    ["A 2 F capacitor is charged to 3 V. Find its stored energy in J.", 9, "E = ½CV² = ½ × 2 × 3² = 9 J."],
+    ["A 4 N force acts perpendicular to a 3 m lever. Find torque in N·m.", 12, "Torque = rF = 3 × 4 = 12 N·m."],
+    ["A 2 kg body is acted on by force F(t) = 4t N from t = 0 to 2 s. Find the impulse in N·s.", 8, "Impulse = ∫₀² 4t dt = [2t²]₀² = 8 N·s."],
+    ["A 2 kg mass oscillates on a spring with k = 8 N/m. Find ω² in s⁻².", 4, "For a mass-spring oscillator, ω² = k/m = 8/2 = 4 s⁻²."],
+    ["A device absorbs 50 J and emits 35 J as useful energy. Find its efficiency as a percentage.", 70, "Efficiency = 35/50 × 100% = 70%."],
+    ["A 3 kg object has velocity 4 m/s. What is the magnitude of the work in J needed to bring it to rest?", 24, "The kinetic energy removed is ½ × 3 × 4² = 24 J."],
+    ["A 2 H inductor carries 3 A. Find its stored energy in J.", 9, "E = ½LI² = ½ × 2 × 3² = 9 J."],
+    ["A wave has angular frequency 12 rad/s and wave number 3 rad/m. Find phase speed in m/s.", 4, "Phase speed = ω/k = 12/3 = 4 m/s."],
+  ],
+  [
+    ["A particle has x(t) = t³ − 3t² metres. Find acceleration in m/s² at t = 2 s.", 6, "v = 3t² − 6t and a = 6t − 6, so a(2) = 6 m/s²."],
+    ["A rigid body has moment of inertia 2 kg·m² and angular acceleration 3 rad/s². Find net torque in N·m.", 6, "τ = Iα = 2 × 3 = 6 N·m."],
+    ["A 2 kg particle has potential energy U(x) = 3x² J. Find the force in N at x = 2 m.", -12, "F = −dU/dx = −6x, so F(2) = −12 N."],
+    ["An ideal gas absorbs 20 J of heat and its internal energy rises by 8 J. Find work done by the gas in J.", 12, "ΔU = Q − W, so W = 20 − 8 = 12 J."],
+    ["A 4 kg body has kinetic energy 32 J. Find its speed in m/s.", 4, "From ½mv² = 32, v² = 16 and v = 4 m/s."],
+    ["An electric field of 4 N/C acts on a charge of 3 C in the field direction. Find the force magnitude in N.", 12, "F = qE = 3 × 4 = 12 N."],
+    ["An object of mass 2 kg moves at 3 m/s perpendicular to a radius of 5 m. Find angular momentum in kg·m²/s.", 30, "L = mvr = 2 × 3 × 5 = 30 kg·m²/s."],
+    ["A 3 kg object experiences F(t) = 6t N for 2 s from rest. Find its final speed in m/s.", 4, "Impulse = ∫₀² 6t dt = 12 N·s, so v = 12/3 = 4 m/s."],
+    ["A 2 F capacitor is charged to 4 V. Find its stored energy in J.", 16, "E = ½CV² = ½ × 2 × 4² = 16 J."],
+    ["For a spring-mass system, k = 18 N/m and m = 2 kg. Find angular frequency ω in rad/s.", 3, "ω = √(k/m) = √(18/2) = 3 rad/s."],
+  ],
+];
+
+function makeQuestions(blocks) {
+  return blocks.map((block) => block.map(([prompt, answer, explanation]) => {
+    const options = [answer - 2, answer - 1, answer + 1];
+    const answerIndex = [...prompt].reduce((hash, character) => (hash * 31 + character.charCodeAt(0)) >>> 0, 0) % 4;
+    options.splice(answerIndex, 0, answer);
+    return { prompt, options: options.map(String), answer: answerIndex, explanation };
+  }));
+}
+
 export const diagnosticQuestions = {
-  mathematics: [
-    {
-      prompt: "What is 12 + 9?",
-      options: ["19", "21", "22", "23"],
-      answer: 1,
-      explanation: "12 + 9 = 21.",
-    },
-    {
-      prompt: "What is ¾ of 20?",
-      options: ["5", "10", "15", "16"],
-      answer: 2,
-      explanation: "A quarter of 20 is 5, so three quarters is 3 × 5 = 15.",
-    },
-    {
-      prompt: "Solve 2x + 7 = 19.",
-      options: ["5", "6", "7", "13"],
-      answer: 1,
-      explanation: "Subtract 7 to get 2x = 12, then divide by 2: x = 6.",
-    },
-    {
-      prompt: "What is the positive solution of x² − 9 = 0?",
-      options: ["−3", "0", "3", "9"],
-      answer: 2,
-      explanation: "x² = 9, so x = ±3. The positive solution is 3.",
-    },
-    {
-      prompt: "For f(x) = x² + 3x, what is f′(2)?",
-      options: ["5", "7", "10", "14"],
-      answer: 1,
-      explanation: "Differentiate to get f′(x) = 2x + 3. Then f′(2) = 7.",
-    },
-  ],
-  physics: [
-    {
-      prompt: "A cyclist travels 10 metres in 2 seconds. What is the average speed?",
-      options: ["2 m/s", "5 m/s", "8 m/s", "20 m/s"],
-      answer: 1,
-      explanation: "Average speed = distance ÷ time = 10 ÷ 2 = 5 m/s.",
-    },
-    {
-      prompt: "A 2 kg object accelerates at 3 m/s². What is the net force?",
-      options: ["1.5 N", "5 N", "6 N", "9 N"],
-      answer: 2,
-      explanation: "Newton's second law gives F = ma = 2 × 3 = 6 N.",
-    },
-    {
-      prompt: "A 2 kg object is lifted 5 m. Use g = 10 m/s². How much gravitational potential energy does it gain?",
-      options: ["25 J", "50 J", "100 J", "200 J"],
-      answer: 2,
-      explanation: "Gravitational potential energy = mgh = 2 × 10 × 5 = 100 J.",
-    },
-    {
-      prompt: "A 12 V supply is connected to a 4 Ω resistor. What current flows?",
-      options: ["0.3 A", "3 A", "8 A", "48 A"],
-      answer: 1,
-      explanation: "From V = IR, current I = V ÷ R = 12 ÷ 4 = 3 A.",
-    },
-    {
-      prompt: "What is the kinetic energy of a 2 kg object moving at 3 m/s?",
-      options: ["6 J", "9 J", "12 J", "18 J"],
-      answer: 1,
-      explanation: "Kinetic energy = ½mv² = ½ × 2 × 3² = 9 J.",
-    },
-  ],
+  mathematics: makeQuestions(mathematics),
+  physics: makeQuestions(physics),
 };
 
-export const levelForDiagnosticScore = (score) => {
-  if (score <= 1) return "basic";
-  if (score === 2) return "upper-basic";
-  if (score === 3) return "secondary";
-  if (score === 4) return "exam-prep";
+export function practiceLevelForDiagnosticLevel(level) {
+  if (level <= 10) return "basic";
+  if (level <= 30) return "upper-basic";
+  if (level <= 50) return "secondary";
+  if (level <= 70) return "exam-prep";
   return "university";
-};
+}
+
+export function diagnosticBlockResult(blockIndex, correct) {
+  const passed = correct >= PASS_MARK;
+  return {
+    passed,
+    level: (blockIndex + (passed ? 1 : 0)) * QUESTIONS_PER_LEVEL,
+    complete: !passed || blockIndex === diagnosticQuestions.mathematics.length - 1,
+  };
+}

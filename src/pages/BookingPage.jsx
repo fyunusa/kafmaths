@@ -100,7 +100,7 @@ export default function BookingPage() {
       ? otherCurriculum.trim()
       : curriculumId === "core" ? "Not sure / general support" : curriculum.label;
     const message = [
-      "Hello KafMaths Academy! I'd like to request a lesson.",
+      "Hello KAFMATHS ACADEMY! I'd like to request a lesson.",
       `Subject: ${subject.label}`,
       `Level: ${level.label}`,
       `Curriculum: ${curriculumName}`,
@@ -120,7 +120,7 @@ export default function BookingPage() {
         <section className="booking-hero section-wrap">
           <span className="eyebrow"><span className="eyebrow-line" /> A SCHEDULE THAT SUITS YOU</span>
           <h1>Plan lessons<br /><em>around your life.</em></h1>
-          <p>Choose your subject, preferred days, local start time and lesson length. Faisol will confirm the schedule with you.</p>
+          <p>Choose your subject, preferred days, local start time and lesson length. Faizol will confirm the schedule with you.</p>
         </section>
 
         <section className="booking-layout section-wrap">
@@ -234,9 +234,9 @@ export default function BookingPage() {
             {requestUrl && (
               <div className="booking-ready" role="status" aria-live="polite">
                 <strong>Your schedule request is ready.</strong>
-                <p>Times are written in your selected timezone. Faisol will confirm the lesson on WhatsApp.</p>
+                <p>Times are written in your selected timezone. Faizol will confirm the lesson on WhatsApp.</p>
                 <a className="button button-dark" href={requestUrl} target="_blank" rel="noopener noreferrer">
-                  Send request to KafMaths Academy <span aria-hidden="true">↗</span>
+                  Send request to KAFMATHS ACADEMY <span aria-hidden="true">↗</span>
                 </a>
               </div>
             )}
@@ -246,13 +246,13 @@ export default function BookingPage() {
             <div className="booking-aside-mark" aria-hidden="true">↗</div>
             <span className="eyebrow"><span className="eyebrow-line" /> FLEXIBLE ONLINE TUTORING</span>
             <h2>Your time zone.<br /><em>Your pace.</em></h2>
-            <p>Students can request lesson times in their own timezone. Share the days and lesson length that fit your week, and Faisol will confirm what works.</p>
+            <p>Students can request lesson times in their own timezone. Share the days and lesson length that fit your week, and Faizol will confirm what works.</p>
             <div className="booking-aside-list">
               <div><span>01</span><p>Choose one or more days</p></div>
               <div><span>02</span><p>Set your local time and lesson length</p></div>
               <div><span>03</span><p>Send your request; wait for confirmation</p></div>
             </div>
-            <small>No slot is reserved until KafMaths Academy confirms it.</small>
+            <small>No slot is reserved until KAFMATHS ACADEMY confirms it.</small>
           </aside>
         </section>
       </main>
@@ -261,7 +261,7 @@ export default function BookingPage() {
           <Brand homeHref="/" />
           <p>Make sense of maths. Make room for what's next.</p>
           <a href="/playground/">Try the playground</a>
-          <span className="copyright">© {new Date().getFullYear()} KafMaths Academy</span>
+          <span className="copyright">© {new Date().getFullYear()} KAFMATHS ACADEMY</span>
         </div>
       </footer>
     </>

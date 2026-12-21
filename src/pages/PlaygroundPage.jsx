@@ -208,8 +208,8 @@ export default function PlaygroundPage() {
                 <span className="eyebrow"><span className="eyebrow-line" /> YOUR CURRICULUM</span>
                 <h2 id="exercise-heading">We can discuss your course.</h2>
                 <p>Tell us which curriculum or exam system you follow and what you are studying. A tutor can discuss suitable support with you.</p>
-                <a className="button button-dark" href={createWhatsAppUrl("Hello KafMaths Academy! I'd like to ask about tutoring for a curriculum not listed in the practice playground.")} target="_blank" rel="noopener noreferrer">
-                  Ask KafMaths Academy about my curriculum <Arrow />
+                <a className="button button-dark" href={createWhatsAppUrl("Hello KAFMATHS ACADEMY! I'd like to ask about tutoring for a curriculum not listed in the practice playground.")} target="_blank" rel="noopener noreferrer">
+                  Ask KAFMATHS ACADEMY about my curriculum <Arrow />
                 </a>
               </div>
             ) : (
@@ -316,11 +316,11 @@ export default function PlaygroundPage() {
           </div>
           <a
             className="button button-dark"
-            href={createWhatsAppUrl("Hello KafMaths Academy! I'd like help with a maths or physics question.")}
+            href={createWhatsAppUrl("Hello KAFMATHS ACADEMY! I'd like help with a maths or physics question.")}
             target="_blank"
             rel="noopener noreferrer"
           >
-            Talk to KafMaths Academy <Arrow />
+            Talk to KAFMATHS ACADEMY <Arrow />
           </a>
         </section>
       </main>
@@ -328,8 +328,8 @@ export default function PlaygroundPage() {
         <div className="section-wrap footer-inner">
           <Brand homeHref="/" />
           <p>Make sense of maths. Make room for what's next.</p>
-          <a href="/">Back to KafMaths Academy</a>
-          <span className="copyright">© {new Date().getFullYear()} KafMaths Academy</span>
+          <a href="/">Back to KAFMATHS ACADEMY</a>
+          <span className="copyright">© {new Date().getFullYear()} KAFMATHS ACADEMY</span>
         </div>
       </footer>
     </>

@@ -117,7 +117,7 @@ function PathCard({ path }) {
       <div className="path-card-bottom">
         <span>{path.label}</span>
         <a
-          href={createWhatsAppUrl(`Hello KafMaths Academy! I'd like to ask about ${path.label}.`)}
+          href={createWhatsAppUrl(`Hello KAFMATHS ACADEMY! I'd like to ask about ${path.label}.`)}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Ask about ${path.label}`}
@@ -186,7 +186,7 @@ function HomePage() {
               <div className="proof-mark" aria-hidden="true"><span>∑</span><span>π</span><span>√</span></div>
               <p><strong>For every stage.</strong><br />From first principles to your next big exam.</p>
             </div>
-            <a className="hero-diagnostic-link" href="/diagnostic/">Not sure where to start? Try our 5-question level check <span aria-hidden="true">→</span></a>
+            <a className="hero-diagnostic-link" href="/diagnostic/">Not sure where to start? Try our level check <span aria-hidden="true">→</span></a>
           </div>
           <MathsArt />
           <div className="hero-bottomline"><span>01 — UNDERSTAND</span><span>02 — PRACTISE</span><span>03 — GROW IN CONFIDENCE</span></div>
@@ -221,13 +221,13 @@ function HomePage() {
               <p>We break big ideas into manageable steps, connect them to examples you recognise, and make room for questions along the way.</p>
               <a
                 className="button button-dark"
-                href={createWhatsAppUrl("Hello KafMaths Academy! I'd like to talk through my learning goals.")}
+                href={createWhatsAppUrl("Hello KAFMATHS ACADEMY! I'd like to talk through my learning goals.")}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 Talk through your goals <Arrow />
               </a>
-              <a className="text-link home-diagnostic-link" href="/diagnostic/">Try the 5-question level check <Arrow /></a>
+              <a className="text-link home-diagnostic-link" href="/diagnostic/">Try the level check <Arrow /></a>
             </div>
             <div className="method-steps">
               <article className="method-step">
@@ -265,7 +265,7 @@ function HomePage() {
               name="Azeez Faizol"
               role="Founder & CEO · Lead tutor"
               subject="Mathematics · Physics"
-              description="BSc and MSc in Mathematics from the University of Ibadan. Faisol leads KafMaths Academy and supports students at every level, wherever they study."
+              description="BSc and MSc in Mathematics from the University of Ibadan. Faizol leads KAFMATHS ACADEMY and supports students at every level, wherever they study."
               featured
             />
             <TutorCard
@@ -284,10 +284,10 @@ function HomePage() {
             <div className="faq-heading">
               <span className="eyebrow"><span className="eyebrow-line" /> GOOD TO KNOW</span>
               <h2>Questions?<br /><em>Start here.</em></h2>
-              <p>Still wondering if KafMaths Academy is right for you? We can talk through it together.</p>
+              <p>Still wondering if KAFMATHS ACADEMY is right for you? We can talk through it together.</p>
               <a
                 className="text-link"
-                href={createWhatsAppUrl("Hello KafMaths Academy! I have a question about lessons.")}
+                href={createWhatsAppUrl("Hello KAFMATHS ACADEMY! I have a question about lessons.")}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -319,11 +319,11 @@ function HomePage() {
             <p>Tell us what you're working towards. We'll help you find the right place to begin.</p>
             <a
               className="button button-lime contact-button"
-              href={createWhatsAppUrl("Hello KafMaths Academy! I'd like to discuss lessons. I'm working towards: ")}
+              href={createWhatsAppUrl("Hello KAFMATHS ACADEMY! I'd like to discuss lessons. I'm working towards: ")}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Message KafMaths Academy <Arrow />
+              Message KAFMATHS ACADEMY <Arrow />
             </a>
             <span className="contact-footnote">Maths · Physics · IT · Online, at your pace</span>
           </div>
@@ -334,7 +334,7 @@ function HomePage() {
           <Brand />
           <p>Make sense of maths. Make room for what's next.</p>
           <a href="#home">Back to top ↑</a>
-          <span className="copyright">© {new Date().getFullYear()} KafMaths Academy</span>
+          <span className="copyright">© {new Date().getFullYear()} KAFMATHS ACADEMY</span>
         </div>
       </footer>
     </>

@@ -1,8 +1,8 @@
-# KafMaths
+# KafMaths Academy
 
-A responsive KafMaths tutoring website built with React, Vite and Tailwind CSS. It includes a general maths and physics playground, a five-question diagnostic check, and sample practice for GCSE, A-level, IB, SAT and AP curricula.
+A responsive KafMaths Academy tutoring website built with React, Vite and Tailwind CSS. It includes a general maths and physics playground, a five-question diagnostic check, and sample practice for GCSE, A-level, IB, SAT and AP curricula.
 
-Students can also prepare a flexible lesson request with their preferred days, lesson length and local timezone. Requests are sent to KafMaths on WhatsApp and must be confirmed; the site does not provide live availability or confirmed bookings. Curriculum-specific playground questions are original samples, not official exam questions or full syllabus coverage.
+Students can also prepare a flexible lesson request with their preferred days, lesson length and local timezone. Requests are sent to KafMaths Academy on WhatsApp and must be confirmed; the site does not provide live availability or confirmed bookings. Curriculum-specific playground questions are original samples, not official exam questions or full syllabus coverage.
 
 ## Run locally
 

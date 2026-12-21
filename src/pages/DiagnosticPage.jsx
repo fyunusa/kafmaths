@@ -142,7 +142,7 @@ export default function DiagnosticPage() {
           <Brand homeHref="/" />
           <p>Make sense of maths. Make room for what's next.</p>
           <a href="/book/">Plan a lesson</a>
-          <span className="copyright">© {new Date().getFullYear()} KafMaths</span>
+          <span className="copyright">© {new Date().getFullYear()} KafMaths Academy</span>
         </div>
       </footer>
     </>

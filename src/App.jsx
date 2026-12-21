@@ -117,7 +117,7 @@ function PathCard({ path }) {
       <div className="path-card-bottom">
         <span>{path.label}</span>
         <a
-          href={createWhatsAppUrl(`Hello KafMaths! I'd like to ask about ${path.label}.`)}
+          href={createWhatsAppUrl(`Hello KafMaths Academy! I'd like to ask about ${path.label}.`)}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Ask about ${path.label}`}
@@ -216,12 +216,12 @@ function HomePage() {
         <section className="method-section" id="how">
           <div className="section-wrap method-inner">
             <div className="method-copy">
-              <span className="eyebrow"><span className="eyebrow-line" /> THE KAFMATHS WAY</span>
+              <span className="eyebrow"><span className="eyebrow-line" /> THE KAFMATHS ACADEMY WAY</span>
               <h2>Less memorising.<br /><em>More understanding.</em></h2>
               <p>We break big ideas into manageable steps, connect them to examples you recognise, and make room for questions along the way.</p>
               <a
                 className="button button-dark"
-                href={createWhatsAppUrl("Hello KafMaths! I'd like to talk through my learning goals.")}
+                href={createWhatsAppUrl("Hello KafMaths Academy! I'd like to talk through my learning goals.")}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -262,10 +262,10 @@ function HomePage() {
             <TutorCard
               initials="AF"
               photo="/images/faisol.jpeg"
-              name="Azeez Faisol"
+              name="Azeez Faizol"
               role="Founder & CEO · Lead tutor"
               subject="Mathematics · Physics"
-              description="BSc and MSc in Mathematics from the University of Ibadan. Faisol leads KafMaths and supports students at every level, wherever they study."
+              description="BSc and MSc in Mathematics from the University of Ibadan. Faisol leads KafMaths Academy and supports students at every level, wherever they study."
               featured
             />
             <TutorCard
@@ -284,10 +284,10 @@ function HomePage() {
             <div className="faq-heading">
               <span className="eyebrow"><span className="eyebrow-line" /> GOOD TO KNOW</span>
               <h2>Questions?<br /><em>Start here.</em></h2>
-              <p>Still wondering if KafMaths is right for you? We can talk through it together.</p>
+              <p>Still wondering if KafMaths Academy is right for you? We can talk through it together.</p>
               <a
                 className="text-link"
-                href={createWhatsAppUrl("Hello KafMaths! I have a question about lessons.")}
+                href={createWhatsAppUrl("Hello KafMaths Academy! I have a question about lessons.")}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -319,11 +319,11 @@ function HomePage() {
             <p>Tell us what you're working towards. We'll help you find the right place to begin.</p>
             <a
               className="button button-lime contact-button"
-              href={createWhatsAppUrl("Hello KafMaths! I'd like to discuss lessons. I'm working towards: ")}
+              href={createWhatsAppUrl("Hello KafMaths Academy! I'd like to discuss lessons. I'm working towards: ")}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Message KafMaths <Arrow />
+              Message KafMaths Academy <Arrow />
             </a>
             <span className="contact-footnote">Maths · Physics · IT · Online, at your pace</span>
           </div>
@@ -334,7 +334,7 @@ function HomePage() {
           <Brand />
           <p>Make sense of maths. Make room for what's next.</p>
           <a href="#home">Back to top ↑</a>
-          <span className="copyright">© {new Date().getFullYear()} KafMaths</span>
+          <span className="copyright">© {new Date().getFullYear()} KafMaths Academy</span>
         </div>
       </footer>
     </>

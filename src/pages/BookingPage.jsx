@@ -100,7 +100,7 @@ export default function BookingPage() {
       ? otherCurriculum.trim()
       : curriculumId === "core" ? "Not sure / general support" : curriculum.label;
     const message = [
-      "Hello KafMaths! I'd like to request a lesson.",
+      "Hello KafMaths Academy! I'd like to request a lesson.",
       `Subject: ${subject.label}`,
       `Level: ${level.label}`,
       `Curriculum: ${curriculumName}`,
@@ -236,7 +236,7 @@ export default function BookingPage() {
                 <strong>Your schedule request is ready.</strong>
                 <p>Times are written in your selected timezone. Faisol will confirm the lesson on WhatsApp.</p>
                 <a className="button button-dark" href={requestUrl} target="_blank" rel="noopener noreferrer">
-                  Send request to KafMaths <span aria-hidden="true">↗</span>
+                  Send request to KafMaths Academy <span aria-hidden="true">↗</span>
                 </a>
               </div>
             )}
@@ -252,7 +252,7 @@ export default function BookingPage() {
               <div><span>02</span><p>Set your local time and lesson length</p></div>
               <div><span>03</span><p>Send your request; wait for confirmation</p></div>
             </div>
-            <small>No slot is reserved until KafMaths confirms it.</small>
+            <small>No slot is reserved until KafMaths Academy confirms it.</small>
           </aside>
         </section>
       </main>
@@ -261,7 +261,7 @@ export default function BookingPage() {
           <Brand homeHref="/" />
           <p>Make sense of maths. Make room for what's next.</p>
           <a href="/playground/">Try the playground</a>
-          <span className="copyright">© {new Date().getFullYear()} KafMaths</span>
+          <span className="copyright">© {new Date().getFullYear()} KafMaths Academy</span>
         </div>
       </footer>
     </>

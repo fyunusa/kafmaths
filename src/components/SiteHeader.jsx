@@ -10,11 +10,14 @@ function Arrow() {
 
 export function Brand({ homeHref = "#home" }) {
   return (
-    <a className="brand" href={homeHref} aria-label="KafMaths home">
+    <a className="brand" href={homeHref} aria-label="KafMaths Academy home">
       <span className="brand-symbol" aria-hidden="true">
         <span>K</span><i />
       </span>
-      <span className="brand-word">kaf<span>maths</span></span>
+      <span className="brand-word">
+        <span className="brand-word-main">kaf<span>maths</span></span>
+        <span className="brand-academy">ACADEMY</span>
+      </span>
     </a>
   );
 }

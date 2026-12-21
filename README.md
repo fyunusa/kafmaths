@@ -15,3 +15,7 @@ npm run dev
 npm run build
 npm run preview
 ```
+
+## SEO domain configuration
+
+Canonical, Open Graph, structured data, robots and sitemap URLs use `https://kafmaths.netlify.app/`. Update them together if the public domain changes.

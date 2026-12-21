@@ -183,7 +183,17 @@ function TutorCard({ initials, name, role, subject, description, featured, photo
   return (
     <article className={`tutor-card${featured ? " tutor-featured" : ""}`}>
       <div className={`tutor-avatar${photo ? " has-photo" : ""}`} aria-hidden="true">
-        {photo ? <img className="tutor-photo" src={photo} alt="" /> : <span>{initials}</span>}
+        {photo ? (
+          <img
+            className="tutor-photo"
+            src={photo}
+            alt=""
+            width="768"
+            height="768"
+            loading="lazy"
+            decoding="async"
+          />
+        ) : <span>{initials}</span>}
         <i>{featured ? "MSc" : "IT"}</i>
       </div>
       <div className="tutor-copy">
